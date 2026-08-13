@@ -1,0 +1,69 @@
+# Interop config for running this skill's orchestration logic outside Claude Code (e.g. via an
+# OpenAI-Agents-SDK-compatible runner). The governed business logic lives in scripts/ and
+# references/ regardless of which agent runtime calls it — this file only wires a runner to it.
+name: qualitech-personal-opportunity-intelligence
+description: >
+  A0 personal opportunity-intelligence layer for Anupong at Qualitech PLC. Finds, extracts,
+  verifies, deduplicates, filters, prioritizes, and briefs commercial opportunities across NDT,
+  PIS-A, PIS-B, MES, and LAB ahead of the governed A1-A7 Tender Control Tower. Never produces an
+  FFS/engineering-acceptance decision or a formal bid decision.
+instructions_file: ../SKILL.md
+
+model: gpt-4.1
+temperature: 0
+
+tools:
+  - type: function
+    name: normalize_opportunity
+    module: scripts.normalize_opportunity
+    entrypoint: normalize
+  - type: function
+    name: classify_taxonomy
+    module: scripts.normalize_opportunity
+    entrypoint: classify_taxonomy
+  - type: function
+    name: dedupe_and_diff
+    module: scripts.deduplicate_and_diff
+    entrypoint: dedupe_and_diff
+  - type: function
+    name: calculate_business_hours
+    module: scripts.business_hours
+    entrypoint: calculate
+  - type: function
+    name: evaluate_gates
+    module: scripts.evaluate_gates
+    entrypoint: evaluate_gates
+  - type: function
+    name: resolve_effective_recommendation
+    module: scripts.evaluate_gates
+    entrypoint: resolve_effective_recommendation
+  - type: function
+    name: resolve_a1_action
+    module: scripts.evaluate_gates
+    entrypoint: resolve_a1_action
+  - type: function
+    name: score_opportunity
+    module: scripts.score_opportunity
+    entrypoint: score_opportunity
+  - type: function
+    name: render_output
+    module: scripts.render_outputs
+    entrypoint: null  # dispatch to the specific render_* function for the requested output type
+  - type: function
+    name: validate_output
+    module: scripts.validate_output
+    entrypoint: validate
+
+guardrails:
+  external_delivery: disabled
+  bid_decision_write: forbidden
+  fitness_for_service_certification: forbidden
+  network_egress: none  # enforced structurally — see tests/test_regressions.py::test_10_*
+
+reference_files:
+  - ../references/service-taxonomy.md
+  - ../references/evidence-and-gates.md
+  - ../references/decision-contract.md
+  - ../references/source-registry.md
+  - ../references/output-contract.md
+  - ../references/tender-control-handoff.md

@@ -1,0 +1,9 @@
+{
+  "client": "Example Petrochemical Co.",
+  "title": "Annual NDT Inspection Program",
+  "reference": "RFQ-2026-114-R",
+  "scope_text": "Routine NDT inspection services for process piping, current TOR not yet released by client.",
+  "deadline": "2026-09-01T17:00:00",
+  "governing_tor": {"status": "MISSING"},
+  "historical_tor_reference": "TOR-2023-114 (previous cycle, not current)"
+}

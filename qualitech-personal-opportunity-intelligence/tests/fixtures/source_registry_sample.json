@@ -1,0 +1,5 @@
+[
+  {"source_id": "src-public-procurement-1", "current_health": "PARSED"},
+  {"source_id": "src-authenticated-portal-1", "current_health": "NOT_CONNECTED"},
+  {"source_id": "src-mailbox-1", "current_health": "NOT_DUE"}
+]
