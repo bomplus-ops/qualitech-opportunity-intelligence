@@ -12,7 +12,8 @@ other:
   handed off.
 
 See each skill's `SKILL.md` for the full spec, and each `tests/test_regressions.py` for its 12
-required regression proofs.
+required regression proofs (the Tower also has `tests/test_tor_extraction.py`, 14 more tests
+covering the real rate card and TOR requirement extractor — 26 total in that package).
 
 ## Install
 
@@ -41,6 +42,15 @@ changes.
 
 The service taxonomy (`qualitech-personal-opportunity-intelligence/references/service-taxonomy.md`)
 is still seed content pending Qualitech's actual governed definitions — treat any taxonomy fit
-judgment as `PROXY`, not `CONFIRMED`, until replaced. The Tower's costing/technical/commercial
-logic is likewise built on placeholder line-item and requirement shapes; wire in Qualitech's real
-rate cards and TOR requirement extraction before using it on a live tender.
+judgment as `PROXY`, not `CONFIRMED`, until replaced.
+
+The Tower's rate card (`qualitech-tender-control-tower/references/rate-card.md` /
+`scripts/rate_card.py`) is now wired to real sourced data: Qualitech's actual 2025 LAB price list,
+real filled-in labor day rates from a submitted RBI bid workbook, and standard commercial
+parameters. NDT field-team day rates (IRIS, PAUT, ECT, RFT, etc.) are still explicitly `None` —
+the source workbook itself leaves them blank pending Qualitech filling in real numbers, so the
+code refuses to fabricate them. The TOR requirement extractor
+(`qualitech-tender-control-tower/scripts/tor_requirement_extractor.py`) is built and verified
+against an actual PTT TOR document (including that document's real PDF-extraction quirks) and
+pulls six numeric requirement patterns; anything outside those six still needs a human/LLM read of
+the TOR text.

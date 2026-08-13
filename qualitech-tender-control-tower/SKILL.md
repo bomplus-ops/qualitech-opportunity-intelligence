@@ -41,7 +41,17 @@ Full input/output/gate spec for each stage: `references/stage-contract.md`.
    `NO_GO` halts the pipeline permanently for this opportunity.
 3. **A3 — `scripts/a3_costing.py::build_cost()`** and **A4 —
    `scripts/a4_technical.py::build_compliance_matrix()`**. Independent of each other — neither
-   reads the other's output, and running them in either order produces the same result each. A3
+   reads the other's output, and running them in either order produces the same result each.
+   When pricing a line item, check `scripts/rate_card.py` first — it holds real, sourced rates
+   (Qualitech's LAB price list, a filled-in labor rate card, standard overhead/margin/VAT
+   percentages) per `references/rate-card.md`. `lookup_lab_price()` / `lookup_labor_rate()`
+   return `None` for anything not yet sourced (notably NDT field-team day rates — the source
+   workbook leaves those blank) — treat `None` as "no rate available," never substitute 0 or
+   another role's rate. When extracting requirements from a real TOR document for A4's matrix,
+   `scripts/tor_requirement_extractor.py::extract_all()` pulls the six numeric patterns documented
+   in `references/tor-requirement-patterns.md` (registered capital, experience thresholds, bid
+   validity, performance bond %, penalty rate, warranty days) — verified against an actual PTT
+   TOR, including that TOR's real PDF text-extraction quirks. A3
    rejects any pricing assumption without a documented note. A4 never marks a requirement
    `COMPLIANT` without `CONFIRMED` evidence behind it.
 4. **A5 — `scripts/a5_commercial.py::build_commercial_package()`**. Requires both A3 and A4
