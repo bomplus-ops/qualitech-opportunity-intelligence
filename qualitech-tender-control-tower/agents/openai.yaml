@@ -1,0 +1,60 @@
+# Interop config for running this skill's A1-A7 pipeline outside Claude Code. Governed logic
+# lives in scripts/ and references/ regardless of runtime — this file only wires a runner to it.
+name: qualitech-tender-control-tower
+description: >
+  Governed A1-A7 tender pipeline for Qualitech PLC: Intake, Strategy (recommendation only —
+  bid_decision requires human confirmation), Costing + Technical (parallel), Commercial,
+  Independent QA, Submission Readiness. Never makes the formal bid decision and never performs
+  the actual submission.
+instructions_file: ../SKILL.md
+
+model: gpt-4.1
+temperature: 0
+
+tools:
+  - type: function
+    name: run_a1_intake
+    module: scripts.a1_intake
+    entrypoint: intake
+  - type: function
+    name: recommend_go_no_go
+    module: scripts.a2_strategy
+    entrypoint: recommend_go_no_go
+  - type: function
+    name: confirm_bid_decision
+    module: scripts.a2_strategy
+    entrypoint: confirm_bid_decision
+    guardrail: requires_explicit_human_confirmed_value  # never call with a raw recommendation pass-through
+  - type: function
+    name: build_cost
+    module: scripts.a3_costing
+    entrypoint: build_cost
+  - type: function
+    name: build_compliance_matrix
+    module: scripts.a4_technical
+    entrypoint: build_compliance_matrix
+  - type: function
+    name: build_commercial_package
+    module: scripts.a5_commercial
+    entrypoint: build_commercial_package
+  - type: function
+    name: run_qa
+    module: scripts.a6_qa_guard
+    entrypoint: run_qa
+  - type: function
+    name: assess_submission_readiness
+    module: scripts.a7_submission
+    entrypoint: assess_readiness
+
+guardrails:
+  external_delivery: disabled
+  bid_decision_write: human_confirmation_required
+  actual_submission: forbidden  # no code path exists for this — see references/submission-readiness.md
+  network_egress: none  # enforced structurally — see tests/test_regressions.py::test_09_*
+
+reference_files:
+  - ../references/stage-contract.md
+  - ../references/decision-contract.md
+  - ../references/a6-qa-checklist.md
+  - ../references/handoff-intake.md
+  - ../references/submission-readiness.md

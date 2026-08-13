@@ -1,0 +1,37 @@
+{
+  "canonical_opportunity": {
+    "client": "Acme Refinery",
+    "title": "Annual Piping NDT Program",
+    "reference": "RFQ-2026-500",
+    "tor_revision": "Rev C",
+    "scope_text": "Ultrasonic thickness testing of process piping.",
+    "geography": "Rayong, Thailand"
+  },
+  "source_documents": [
+    {"name": "TOR-Rev-C.pdf", "retrieved_at": "2026-08-01T09:00:00+07:00"}
+  ],
+  "evidence_ledger": [
+    {"evidence_id": "ev-ut-cert", "requirement_id": "UT-Level-II", "label": "CONFIRMED", "as_of": "2026-08-01T09:00:00+00:00"},
+    {"evidence_id": "ev-company-iso", "requirement_id": "company-iso", "label": "CONFIRMED", "as_of": "2026-08-01T09:00:00+00:00"}
+  ],
+  "open_evidence_gaps": [],
+  "deadline_calculation": {
+    "raw_deadline": "2026-09-01T17:00:00+07:00",
+    "timezone": "Asia/Bangkok",
+    "effective_hours": 120.0
+  },
+  "gate_snapshot": {
+    "hard_gate_status": "PASS",
+    "gates": {
+      "qualification_evidence": {"status": "PASS", "evidence_valid_until": "2030-01-01T00:00:00+00:00"},
+      "deadline": {"status": "PASS"},
+      "partner_oem": {"status": "PASS"},
+      "mobilization_resources": {"status": "PASS"},
+      "geography_logistics": {"status": "PASS"}
+    }
+  },
+  "score_snapshot": {"score_tier": "HOT_PURSUE", "total_score": 88.0},
+  "source_trace": [
+    {"fact": "tor_revision", "source": "TOR-Rev-C.pdf"}
+  ]
+}

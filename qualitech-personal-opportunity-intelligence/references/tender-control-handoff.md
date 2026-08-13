@@ -1,11 +1,11 @@
 # A1–A7 Tender Control Tower Handoff (Governed Boundary)
 
-**Integration status: PENDING.** This skill's brief requires integrating with an existing
-`qualitech-tender-control-tower` skill/system for the governed A1–A7 workflow. As of this build,
-no such repo or skill was found attached to this session — `a1a7_handoff_adapter` below is
-therefore a **stub** that defines the handoff contract but has no live system to call. Do not
-treat `A1_PREPARED` as having actually started A1 anywhere; it means the candidate pack exists
-locally, ready to hand off once the real integration point is confirmed.
+**Integration status: LIVE.** `qualitech-tender-control-tower` is built and lives as a sibling
+skill folder in this same repository (`../../qualitech-tender-control-tower/`). Its
+`scripts/a1_intake.py::intake()` is the real receiving end of the handoff payload described
+below — see that skill's `references/handoff-intake.md`, which must stay in lockstep with this
+file. `A1_PREPARED` still only means the candidate pack exists locally, ready to hand off — it is
+not itself the `Start A1` authorization (see "Explicit trigger required" below).
 
 ## What A0 may do
 
@@ -30,15 +30,26 @@ The transition from A0 to A1 happens **only** when the user gives the literal in
 adapter from firing on anything else — a high score, a `PASS` gate, or an `A1_PREPARED` pack
 existing are not themselves authorization.
 
-## Handoff payload (what `a1a7_handoff_adapter` transfers once authorized and once the real
-integration point exists)
+## Handoff payload (what `a1a7_handoff_adapter` transfers to the Tower's A1 intake once authorized)
 
-- Canonical opportunity record (from `normalize_opportunity.py`)
-- All source documents and their provenance
-- Full evidence ledger (including `TBC`/`ASSUMPTION`/`PROXY` items — not just confirmed facts)
-- Open evidence gaps
-- Deadline and effective-business-hours calculation
-- Full source trace
+Must match the Tower's `references/handoff-intake.md` `REQUIRED_PAYLOAD_FIELDS` exactly — if one
+side changes its field names, update the other in the same change:
+
+- `canonical_opportunity` — the normalized record (from `normalize_opportunity.py`)
+- `source_documents` — all source documents and their provenance
+- `evidence_ledger` — full evidence ledger, including `TBC`/`ASSUMPTION`/`PROXY` items, not just
+  confirmed facts
+- `open_evidence_gaps` — explicit list, not implied by absence
+- `deadline_calculation` — the full traceable result from `business_hours.calculate()`, not just a
+  bare deadline string
+- `gate_snapshot` — `hard_gate_status` plus per-gate detail, including each gate's supporting
+  evidence's validity window (the Tower's A6 "no false PASS" check re-verifies this at QA time)
+- `score_snapshot` — `score_tier` and factor trace at handoff
+- `source_trace` — where every fact in the record came from
+
+A1 intake on the Tower side rejects (`intake_status: INCOMPLETE`) any payload missing one of these
+fields rather than proceeding on a guess — so an incomplete handoff surfaces immediately as a
+blocked A1, not a silent gap discovered later at A6.
 
 ## A6 independent QA preservation
 
