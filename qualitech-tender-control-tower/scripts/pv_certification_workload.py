@@ -267,6 +267,20 @@ PROJECT_FIXED_TASKS: dict[str, tuple[str, float, str]] = {
         "Batch QA sampling plan, cross-document audit procedure, final 994-item reconciliation",
         60.0, "qa_engineer",
     ),
+    # Added when the model was migrated into Qualitech's chart of accounts, which has a standing
+    # "Supervisor + Admin" cost category. Filling that category exposed that neither project
+    # management nor document control had been costed anywhere - on a 994-item register with
+    # revision control, transmittals and an RFI log, that is not an overhead rounding error.
+    "project_management": (
+        "Client coordination, integrated schedule, manpower loading, risk and change control, "
+        "delivery accountability - 60% allocation over the 65 working days",
+        312.0, "project_manager",
+    ),
+    "document_control": (
+        "994-item register, revision control, transmittal log, RFI log, dossier index and final "
+        "electronic package - full time for the contract",
+        520.0, "admin",
+    ),
 }
 
 
