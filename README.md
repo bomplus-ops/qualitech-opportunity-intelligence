@@ -12,8 +12,12 @@ other:
   handed off.
 
 See each skill's `SKILL.md` for the full spec, and each `tests/test_regressions.py` for its 12
-required regression proofs (the Tower also has `tests/test_tor_extraction.py`, 14 more tests
-covering the real rate card and TOR requirement extractor — 26 total in that package).
+required regression proofs. The Tower carries two further suites:
+`tests/test_tor_extraction.py` (14 tests over the real rate card and TOR requirement extractor)
+and `tests/test_pv_certification_workload.py` (28 tests over the bottom-up pressure-vessel
+certification cost model) — 54 tests in that package.
+
+Working rules for anyone changing either skill are in `CLAUDE.md`.
 
 ## Install
 

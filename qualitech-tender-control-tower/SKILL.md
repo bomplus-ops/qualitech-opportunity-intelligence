@@ -54,6 +54,18 @@ Full input/output/gate spec for each stage: `references/stage-contract.md`.
    TOR, including that TOR's real PDF text-extraction quirks. A3
    rejects any pricing assumption without a documented note. A4 never marks a requirement
    `COMPLIANT` without `CONFIRMED` evidence behind it.
+
+   For a **pressure-vessel certification scope** — a population of existing vessels that a
+   วุฒิวิศวกร has to certify — build A3's cost from `scripts/pv_certification_workload.py`
+   rather than a per-vessel lump sum. It decomposes the work into ten ASME/API tasks (ASME VIII
+   Div 1 UG-27/UG-32/UG-36..42, ASME IX QW-201/QW-301/QW-484, ASME II-D, API 510 §5/§7/§8,
+   API 574) with per-vessel norms that scale with how much documentation survives, and it drives
+   field cost from counted per-vessel data rather than assumed incidence rates. See
+   `references/pv-certification-workload-model.md` for the engineering basis and
+   `references/pv-certification-execution-plan.md` for the delivery sequencing that cost assumes.
+   Two rules the module enforces and A3 must not bypass: sell rates from `rate_card.py` are never
+   valid cost inputs (use `role_hourly_rate(role, "blended_cost")`), and any quantity that depends
+   on an unanswered client question is reported as a band, never collapsed to a point estimate.
 4. **A5 — `scripts/a5_commercial.py::build_commercial_package()`**. Requires both A3 and A4
    complete; merges them into pricing/terms/exclusions.
 5. **A6 — `scripts/a6_qa_guard.py::run_qa()`**. Runs the seven checks in
